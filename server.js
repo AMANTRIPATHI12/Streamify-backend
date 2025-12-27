@@ -13,7 +13,7 @@ const port = process.env.PORT || 5000;
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://streamfy-frontend.vercel.app",
+  "https://streamify-frontend-m5vi.vercel.app/",
   "https://streamfy-frontend-c45wagc3k-amantripathi12s-projects.vercel.app",
 ];
 
