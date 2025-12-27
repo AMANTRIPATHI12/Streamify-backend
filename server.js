@@ -13,26 +13,31 @@ const port = process.env.PORT || 5000;
 
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://streamify-frontend.vercel.app",
   "https://streamify-frontend-m5vi.vercel.app/",
-  "https://streamfy-frontend-c45wagc3k-amantripathi12s-projects.vercel.app",
+  "https://streamify-frontend-m5vi.vercel.app"
 ];
 
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("CORS not allowed"));
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
       }
+
+      console.log("Blocked by CORS:", origin);
+      return callback(null, false);
     },
-    credentials: true,
+    credentials: true
   })
 );
 
 app.use(express.json());
 app.use(cookieParser());
 
+app.options("*", cors());
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/chat", chatRoutes);
